@@ -148,6 +148,11 @@ h2.name { font-size: 44px; line-height: 48px; }
 @keyframes leave { to { opacity: 0; transform: scale(1.05); } }
 @keyframes come { from { opacity: 0; transform: scale(0.97); } }
 
+/* On a wide screen the room is narrower than the window: its right side fades out. */
+@media (min-width: 1441px) {
+  .floor { mask-image: linear-gradient(to bottom, transparent, #000 12%, #000 80%, transparent 97%), linear-gradient(to right, #000 84%, transparent); mask-composite: intersect; }
+}
+
 @media (max-width: 860px) {
   header, main { padding-inline: 16px; }
   h1, h2.name { font-size: 32px; line-height: 36px; }
