@@ -1,0 +1,27 @@
+body { width: 368px; padding: 16px; overflow-x: hidden; }
+h1 { margin-top: 12px; font-size: 26px; line-height: 30px; }
+
+.first { position: relative; display: grid; grid-template-columns: 184px minmax(0, 1fr); gap: 12px; align-items: center; margin-left: -16px; }
+.first .bust { aspect-ratio: 5 / 6; }
+.first h2 { font-size: 20px; line-height: 24px; overflow-wrap: anywhere; }
+.about > * + * { margin-top: 8px; }
+.about p { font-size: 14px; line-height: 20px; }
+.gauge { gap: 8px; }
+.gauge .figure { font-size: 44px; line-height: 44px; }
+.gauge > span:last-child { font-size: 13px; line-height: 18px; }
+.about .reopened { font-size: 13px; }
+a.whole { text-decoration: none; }
+a.whole::after { position: absolute; inset: 0; content: ""; }
+
+.nobody .bust { aspect-ratio: 16 / 10; }
+
+.rest { display: grid; gap: 4px; margin-top: 8px; }
+.rest li { position: relative; display: grid; grid-template-columns: 48px minmax(0, 1fr); gap: 12px; align-items: center; padding: 0 12px 0 8px; border-radius: 8px; background: var(--panel); transition: background-color 150ms var(--ease); }
+.rest li:hover { background: var(--raised); }
+.rest .bust { aspect-ratio: 1; }
+.rest h2 { overflow: hidden; font: 500 14px/20px var(--sans); text-overflow: ellipsis; white-space: nowrap; }
+.rest p { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.more { margin-top: 8px; }
+
+.actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 16px; }
+.actions .button { padding-inline: 8px; }
