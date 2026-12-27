@@ -1,0 +1,168 @@
+header { position: relative; z-index: 2; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 32px; max-width: 1440px; margin: 0 auto; padding: 16px 40px; }
+nav { display: flex; flex-wrap: wrap; gap: 4px; }
+nav a { padding: 8px 12px; border-radius: 8px; color: var(--soft); font-size: 14px; line-height: 20px; text-decoration: none; transition: background-color 150ms var(--ease), color 150ms var(--ease); }
+nav a:hover { color: var(--text); }
+nav a[aria-current] { background: var(--raised); box-shadow: inset 0 1px 0 var(--edge); color: var(--text); }
+
+main { max-width: 1440px; margin: 0 auto; padding: 24px 40px 96px; }
+main:focus-visible { outline: none; }
+.page-head { margin-bottom: 40px; }
+.page-head p { max-width: 66ch; margin-top: 12px; }
+section + section { margin-top: 56px; }
+section > h2 { margin-bottom: 16px; }
+
+input[type="search"], input[type="text"] { height: 40px; padding: 0 12px; border: 1px solid rgb(233 238 237 / 34%); border-radius: 8px; background: #050606; color: var(--text); font: inherit; }
+input::placeholder { color: var(--muted); opacity: 1; }
+input[type="search"] { width: 280px; }
+/* A switch that rolls from one side to the other */
+input[type="checkbox"] { position: relative; width: 48px; height: 28px; margin: 0; border-radius: 14px; background: #050606; box-shadow: inset 0 0 0 1px rgb(233 238 237 / 40%); appearance: none; cursor: pointer; transition: background-color 200ms var(--ease); }
+input[type="checkbox"]::after { position: absolute; top: 4px; left: 4px; width: 20px; height: 20px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fff, #9aa5a3); content: ""; transition: transform 260ms var(--ease); }
+input[type="checkbox"]:checked { background: #3d8a7c; }
+input[type="checkbox"]:checked::after { transform: translateX(20px); }
+
+/* The courtroom */
+.stage { position: relative; display: grid; grid-template-rows: 1fr auto; min-height: clamp(560px, calc(100vh - 120px), 820px); margin: -24px -40px 0; padding: 40px; }
+.floor { position: absolute; inset: 0; mask-image: linear-gradient(to bottom, transparent, #000 12%, #000 80%, transparent 97%); }
+.floor canvas { position: absolute; inset: 0; width: 100%; height: 100%; cursor: grab; touch-action: pan-y; }
+.floor canvas:active { cursor: grabbing; }
+.desk { position: relative; display: flex; flex-direction: column; justify-content: center; gap: 32px; width: min(420px, 38%); pointer-events: none; }
+.desk a, .desk button { pointer-events: auto; }
+.desk h1 + p { margin-top: 12px; }
+.about { min-height: 164px; }
+.about > * + * { margin-top: 8px; }
+.about .gauge { margin-top: 16px; }
+.desk .actions { margin-top: 0; }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 16px; }
+.round { width: 40px; padding: 0; }
+.actions .muted { margin-left: 8px; }
+
+.bench { position: relative; display: grid; grid-auto-columns: minmax(180px, 1fr); grid-auto-flow: column; gap: 8px; margin-top: 24px; padding-bottom: 4px; overflow-x: auto; }
+.accused { position: relative; padding: 12px 16px 16px; border-radius: 8px; background: color-mix(in srgb, var(--panel) 84%, transparent); transition: background-color 200ms var(--ease); }
+.accused.lit { background: var(--raised); }
+.accused h3 { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bar { position: absolute; right: 0; bottom: 0; left: 0; height: 3px; overflow: hidden; border-radius: 0 0 8px 8px; background: var(--line); }
+.bar::after { position: absolute; inset: 0; background: var(--tone); content: ""; transform: scaleX(var(--score)); transform-origin: left; }
+.accused a, .known a { text-decoration: none; }
+.accused a::after, .known a::after { position: absolute; z-index: 1; inset: 0; content: ""; }
+.accused a:focus-visible, .known a:focus-visible { outline: none; }
+.accused:has(a:focus-visible) { outline: 2px solid var(--ice); outline-offset: -2px; }
+.flat { min-height: 0; }
+.flat .desk { width: 100%; }
+
+.tools { margin: 24px 0 40px; }
+
+/* Cards lean toward the pointer. The robot stands in front of its card. */
+.crowd { display: grid; grid-template-columns: repeat(auto-fill, minmax(176px, 1fr)); gap: 40px 24px; }
+.known { position: relative; padding: 0 16px 16px; border-radius: 12px; background: linear-gradient(var(--raised), var(--panel)); box-shadow: inset 0 1px 0 var(--edge); transform: perspective(900px) rotateX(var(--lean-x, 0deg)) rotateY(var(--lean-y, 0deg)); transform-style: preserve-3d; transition: transform 320ms var(--ease); }
+.known .bust { width: calc(100% + 16px); margin: -24px -8px 0; pointer-events: none; transform: translateZ(36px); }
+.known h3 { margin-top: 4px; }
+.known:has(a:focus-visible) { outline: 2px solid var(--ice); outline-offset: 4px; }
+.gone .bust { opacity: 0.4; }
+.empty { max-width: 480px; }
+.empty .bust, .drop .bust { aspect-ratio: 16 / 10; }
+.empty p { margin: 8px 0 24px; }
+
+/* Case */
+.back { display: inline-flex; align-items: center; gap: 8px; margin-bottom: 16px; color: var(--soft); font-size: 14px; text-decoration: none; }
+.back:hover { color: var(--text); }
+.case { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 7fr); gap: 32px 64px; align-items: start; }
+.side { position: sticky; top: 16px; }
+.drawing .bust { height: min(62vh, 600px); aspect-ratio: auto; }
+.pair { display: grid; grid-template-columns: 2fr 3fr; gap: 8px; align-items: end; }
+.pair figcaption { text-align: center; }
+.side canvas { cursor: grab; touch-action: pan-y; }
+.side canvas:active { cursor: grabbing; }
+.file > * + * { margin-top: 48px; }
+.title .verdict { margin-top: 12px; font-size: 18px; line-height: 28px; }
+.title .gauge { margin-top: 20px; }
+.title .gauge .figure { font-size: 72px; line-height: 72px; }
+.title .muted { margin-top: 4px; }
+h2.name { font-size: 44px; line-height: 48px; }
+
+.traits { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; margin-top: 16px; }
+.traits > div { padding: 8px 12px; border-radius: 8px; background: var(--panel); font-size: 14px; line-height: 20px; transition: background-color 150ms var(--ease); }
+.traits > div:hover { background: var(--raised); }
+/* The same three lights as on the robots */
+.traits dt::before, .legend ul p::before { display: inline-block; width: 8px; height: 8px; margin-right: 8px; border-radius: 50%; background: var(--ice); content: ""; }
+[data-level="1"] :is(dt, p)::before { background: var(--amber) !important; }
+[data-level="2"] :is(dt, p)::before { background: var(--red) !important; }
+.traits dt { color: var(--muted); font-size: 13px; }
+
+.decision { padding: 24px; border-radius: 12px; background: linear-gradient(var(--raised), var(--panel)); box-shadow: inset 0 1px 0 var(--edge); }
+.decision > h2 { margin-bottom: 8px; }
+.decision label { display: block; margin: 16px 0 4px; font-size: 14px; }
+.decision input { width: 100%; }
+.actions + .muted { margin-top: 16px; }
+
+.evidence { display: grid; gap: 4px; margin-inline: -16px; }
+.evidence > li { display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: 16px; padding: 12px 16px; border-radius: 8px; transition: background-color 150ms var(--ease); }
+.evidence > li:hover { background: var(--panel); }
+.evidence code { display: block; margin-top: 4px; }
+.evidence ~ p { margin-top: 16px; }
+/* Weight of the evidence: one, two or three lights. */
+.weight { display: flex; align-items: center; gap: 4px; height: 20px; }
+.weight i { width: 5px; height: 14px; border-radius: 2px; background: #2c3435; }
+.light i:nth-child(1) { background: var(--ice); }
+.medium i:nth-child(-n + 2) { background: var(--amber); }
+.heavy i { background: var(--red); }
+
+.history > li, .identity > div { display: grid; grid-template-columns: 160px minmax(0, 1fr); gap: 16px; padding: 8px 0; border-top: 1px solid var(--line); overflow-wrap: anywhere; }
+.history > li:first-child, .identity > div:first-child { border-top: 0; }
+.identity dt { color: var(--muted); font-size: 13px; line-height: 22px; }
+
+/* Examine a file */
+.drop { position: relative; display: grid; justify-items: center; padding: 0 24px 32px; border-radius: 16px; background: linear-gradient(var(--page), var(--panel)); box-shadow: inset 0 -1px 0 var(--edge); cursor: pointer; }
+.drop .bust { max-width: 640px; pointer-events: none; }
+.invite { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px 12px; }
+.drop:focus-within { outline: 2px solid var(--ice); outline-offset: 2px; }
+.drop input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.drop strong { font-weight: 500; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+.output { margin-top: 48px; scroll-margin-top: 24px; }
+.error { color: var(--red); }
+
+/* Legend */
+.legend > li { display: grid; grid-template-columns: minmax(200px, 4fr) minmax(0, 8fr); gap: 16px 64px; align-items: center; padding: 24px 0; border-top: 1px solid var(--line); }
+.legend > li:first-child { border-top: 0; padding-top: 0; }
+.legend > li > div p { margin-top: 8px; }
+.legend ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.legend ul li { padding: 0 12px 16px; border-radius: 12px; background: var(--panel); overflow: hidden; }
+.legend .bust { aspect-ratio: 1; }
+.legend ul p { font-size: 14px; line-height: 20px; }
+
+/* Settings */
+.settings { max-width: 760px; margin-bottom: 32px; }
+.setting { display: flex; align-items: center; justify-content: space-between; gap: 32px; padding: 20px 0; border-top: 1px solid var(--line); }
+.setting:first-child { border-top: 0; padding-top: 0; }
+.setting > :last-child { flex: none; }
+
+/* Entering a page: the lines come forward one after the other. */
+.enter .file > *, .enter .desk > *, .enter .accused, .enter .known, .enter .evidence > li, .enter .traits > div, .enter .setting, .enter .legend > li, .enter .page-head { animation: forward 620ms var(--ease) backwards; }
+.enter :is(.accused, .known, .evidence > li, .traits > div, .file > *, .desk > *, .setting):nth-child(2) { animation-delay: 60ms; }
+.enter :is(.accused, .known, .evidence > li, .traits > div, .file > *, .desk > *, .setting):nth-child(3) { animation-delay: 120ms; }
+.enter :is(.accused, .known, .evidence > li, .traits > div, .file > *, .desk > *, .setting):nth-child(n + 4) { animation-delay: 180ms; }
+@keyframes forward { from { opacity: 0; transform: perspective(900px) translate3d(0, 16px, -80px) rotateX(-8deg); } }
+
+/* Changing page: the camera goes through the old one. */
+::view-transition-old(root) { animation: leave 220ms ease-in both; }
+::view-transition-new(root) { animation: come 380ms var(--ease) both; }
+@keyframes leave { to { opacity: 0; transform: scale(1.05); } }
+@keyframes come { from { opacity: 0; transform: scale(0.97); } }
+
+@media (max-width: 860px) {
+  header, main { padding-inline: 16px; }
+  h1, h2.name { font-size: 32px; line-height: 36px; }
+  .stage { display: block; min-height: 0; margin: -24px -16px 0; padding: 0 16px 16px; }
+  .floor { position: relative; inset: auto; height: 380px; margin: 0 -16px; }
+  .desk { width: auto; gap: 24px; }
+  .about { min-height: 0; }
+  .bench { grid-auto-columns: 200px; }
+  .case, .legend > li { grid-template-columns: minmax(0, 1fr); }
+  .side { position: static; }
+  .drawing .bust { height: 380px; }
+  .crowd { grid-template-columns: repeat(auto-fill, minmax(136px, 1fr)); gap: 32px 16px; }
+  .legend ul { gap: 8px; }
+  .legend ul li { padding-inline: 8px; }
+  .history > li, .identity > div { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .setting { gap: 16px; }
+  input[type="search"] { width: 100%; }
+}
