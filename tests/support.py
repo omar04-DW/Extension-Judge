@@ -1,6 +1,7 @@
 """Shared helpers for the scripts: a local web server, invented extensions and the loader."""
 
 import json
+import os
 import shutil
 import sys
 import threading
@@ -87,7 +88,7 @@ def reload(context, ident):
 def launch(playwright, profile: Path, judge: Path, others=(), **options):
     folders = ",".join(str(folder) for folder in (judge, *others))
     # Machines without a graphics card draw the robots with the processor.
-    flags = ["--enable-unsafe-swiftshader", *options.pop("flags", ())]
+    flags = ["--enable-unsafe-swiftshader", *options.pop("flags", ()), *os.environ.get("BROWSER_FLAGS", "").split()]
     context = playwright.chromium.launch_persistent_context(
         str(profile), channel="chromium", headless=True, locale="fr-FR",
         args=[f"--disable-extensions-except={folders}", f"--load-extension={folders}", *flags], **options)

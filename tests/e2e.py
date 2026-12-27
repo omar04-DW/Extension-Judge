@@ -60,6 +60,15 @@ class Session:
           throw new Error(`badge is "${await chrome.action.getBadgeText({})}", expected "${expected}"`);
         }""", expected)
 
+    def saved(self, name, expected):
+        self.worker.evaluate("""async ([name, expected]) => {
+          for (let i = 0; i < 60; i++) {
+            if ((await chrome.storage.local.get('settings')).settings?.[name] === expected) return;
+            await new Promise((done) => setTimeout(done, 100));
+          }
+          throw new Error(`setting ${name} was not saved`);
+        }""", [name, expected])
+
     def notified(self, name):
         self.worker.evaluate("""async (id) => {
           for (let i = 0; i < 40; i++) {
@@ -124,23 +133,35 @@ def evidence_points_at_the_robot(s):
     expect(page.locator(".drawing")).to_have_attribute("data-spot", "")
 
 
-MOVED = """async (wait) => {
-  await new Promise((done) => setTimeout(done, wait));
+# Two pictures of a robot, half a second apart, until it moves or stands still as expected.
+WATCH = """async (moving) => {
   const canvas = document.querySelector('.known canvas');
   const picture = () => canvas.getContext('2d').getImageData(0, 0, canvas.width, canvas.height).data;
-  const before = picture();
-  await new Promise((done) => setTimeout(done, 700));
-  const after = picture();
-  return { drawn: before.some((value) => value), moved: before.some((value, index) => value !== after[index]) };
+  let seen = '';
+  for (let turn = 0; turn < 16; turn++) {
+    const before = picture();
+    await new Promise((done) => setTimeout(done, 500));
+    const after = picture();
+    const drawn = before.some((value) => value);
+    const moved = before.some((value, index) => value !== after[index]);
+    if (drawn && moved === moving) return;
+    seen = `drawn: ${drawn}, moved: ${moved}`;
+  }
+  throw new Error(seen);
 }"""
 
 
 def robots_move_until_told_not_to(s):
-    assert s.court().evaluate(MOVED, 300) == {"drawn": True, "moved": True}
+    page = s.court()
+    # Without a graphics card, the robots are drawn but stand still.
+    software = page.evaluate("async () => new (await import('/studio/renderer.js')).Renderer().software")
+    page.evaluate(WATCH, not software)
     settings = s.court("reglages")
     settings.get_by_label("Animer les robots").uncheck()
-    assert s.court().evaluate(MOVED, 1800) == {"drawn": True, "moved": False}
+    s.saved("motion", False)
+    s.court().evaluate(WATCH, False)
     settings.get_by_label("Animer les robots").check()
+    s.saved("motion", True)
 
 
 def search_ignores_accents(s):
@@ -246,6 +267,7 @@ def draft_survives_a_refresh(s):
 def settings_export_and_erase(s):
     page = s.court("reglages")
     page.get_by_label("Me prévenir").uncheck()
+    s.saved("notify", False)
     page.reload()
     expect(page.get_by_label("Me prévenir")).not_to_be_checked()
     with page.expect_download() as download:
