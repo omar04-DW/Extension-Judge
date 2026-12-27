@@ -35,6 +35,9 @@ export class Renderer {
     const gl = this.canvas.getContext("webgl2", { alpha: true, antialias: true, premultipliedAlpha: true });
     if (!gl) throw new Error("WebGL 2 indisponible");
     this.gl = gl;
+    /** True when the processor does the work of a missing graphics card. */
+    const info = gl.getExtension("WEBGL_debug_renderer_info");
+    this.software = /swiftshader|llvmpipe|softpipe|software|basic render/i.test(gl.getParameter(info ? info.UNMASKED_RENDERER_WEBGL : gl.RENDERER));
     this.generation = 0;
     this.canvas.addEventListener("webglcontextlost", (event) => event.preventDefault());
     this.canvas.addEventListener("webglcontextrestored", () => this.prepare());

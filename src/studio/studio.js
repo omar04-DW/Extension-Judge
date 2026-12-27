@@ -18,7 +18,6 @@ let motion = !matchMedia("(prefers-reduced-motion: reduce)").matches;
 let handle = 0;
 let count = 0;
 let previous = 0;
-let awakeUntil = 0;
 let buildsLeft = 0;
 /** 0 is the best picture, 2 the lightest one, 3 stands still. */
 let tier = 0;
@@ -30,6 +29,7 @@ function engine() {
   if (renderer === undefined) {
     try {
       renderer = new Renderer();
+      if (renderer.software) tier = 3;
     } catch {
       renderer = null;
     }
@@ -46,9 +46,9 @@ export function setMotion(wanted) {
 export const hasMotion = () => motion;
 const moving = () => motion && tier < 3;
 
-/** Asks for a new picture. Needed when everything stands still. */
-export function wake() {
-  awakeUntil = performance.now() + 900;
+/** Asks for one new picture, of this view or of all of them. */
+export function wake(view) {
+  for (const each of view ? [view] : views) each.dirty = true;
   if (!handle && views.size) handle = requestAnimationFrame(frame);
 }
 
@@ -78,7 +78,6 @@ function tidy() {
 function frame(now) {
   handle = 0;
   const gap = now - previous;
-  const dt = clamp(gap / 1000, 0.001, 0.05);
   previous = now;
   count++;
   buildsLeft = 2;
@@ -88,7 +87,10 @@ function frame(now) {
   if (slow > 0.8 && moving()) {
     tier++;
     slow = 0;
+    for (const view of views) view.dirty = true;
   }
+  const live = moving();
+  const dt = live ? clamp(gap / 1000, 0.001, 0.05) : 0.05;
   let shown = 0;
   let missing = false;
   for (const view of views) {
@@ -100,25 +102,32 @@ function frame(now) {
     view.attached = true;
     if (!view.visible) continue;
     shown++;
+    // A still picture is drawn once, then left alone.
+    if (!live && !view.dirty) continue;
     // Small pictures move at half speed: nobody sees it, the battery does.
-    if (moving() && (view.small || tier === 2) && (count + shown) % 2) continue;
+    if (live && (view.small || tier === 2) && (count + shown) % 2) continue;
     if (view.draw(now, view.small || tier === 2 ? dt * 2 : dt) === false) missing = true;
+    else view.dirty = false;
   }
   tidy();
-  if ((moving() && shown) || missing || now < awakeUntil) handle = requestAnimationFrame(frame);
+  if ((live && shown) || missing) handle = requestAnimationFrame(frame);
 }
 
 const sizes = new ResizeObserver((entries) => {
   for (const { target, contentRect } of entries) {
     const view = target.view;
-    if (view) Object.assign(view, { width: contentRect.width, height: contentRect.height });
+    if (!view) continue;
+    Object.assign(view, { width: contentRect.width, height: contentRect.height });
+    wake(view);
   }
-  wake();
 });
 
 const screen = new IntersectionObserver((entries) => {
-  for (const { target, isIntersecting } of entries) if (target.view) target.view.visible = isIntersecting;
-  wake();
+  for (const { target, isIntersecting } of entries) {
+    if (!target.view) continue;
+    target.view.visible = isIntersecting;
+    if (isIntersecting) wake(target.view);
+  }
 }, { rootMargin: "80px" });
 
 function watch(view) {
@@ -137,7 +146,7 @@ function forget(view) {
 addEventListener("pointermove", (event) => {
   if (event.pointerType !== "touch") Object.assign(pointer, { x: event.clientX, y: event.clientY, last: performance.now() });
 }, { passive: true });
-document.addEventListener("visibilitychange", wake);
+document.addEventListener("visibilitychange", () => wake());
 
 /** Where the robot looks: at the pointer, or straight ahead when it rests. */
 function gaze(state, canvas, now, dt, centerX = 0.5) {
@@ -155,7 +164,7 @@ const newState = () => ({ boot: 0, score: 0, look: [0, 0], alert: 0, pop: [1, 1,
 
 class View {
   constructor(element, canvas) {
-    Object.assign(this, { element, canvas, context: canvas.getContext("2d"), width: 0, height: 0, visible: false, attached: false, waited: 0, small: false });
+    Object.assign(this, { element, canvas, context: canvas.getContext("2d"), width: 0, height: 0, visible: false, attached: false, waited: 0, small: false, dirty: true });
   }
 
   /** The size of the picture in real pixels, or null when there is nothing to draw. */
@@ -189,7 +198,7 @@ class Bust extends View {
   show(traits, score) {
     this.wanted = traits;
     this.score = score;
-    wake();
+    wake(this);
   }
 
   drag() {
@@ -203,7 +212,7 @@ class Bust extends View {
       this.spinSpeed = (event.clientX - from) * 0.011;
       this.spin += this.spinSpeed;
       from = event.clientX;
-      wake();
+      wake(this);
     });
     for (const name of ["pointerup", "pointercancel"]) this.canvas.addEventListener(name, () => { from = null; });
   }
@@ -342,7 +351,7 @@ class Tribunal extends View {
     if (next === this.target) return;
     this.target = next;
     this.onfocus(next);
-    wake();
+    wake(this);
   }
 
   /** The robot under the pointer. */
