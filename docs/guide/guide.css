@@ -1,0 +1,131 @@
+/* The guide is printed with the style of the extension: same colours, type and lights. */
+@page { size: 210mm 297mm; margin: 0; }
+html { background: var(--page); print-color-adjust: exact; }
+body { counter-reset: sheet; font-size: 14px; line-height: 20px; }
+
+.sheet { position: relative; width: 210mm; height: 297mm; margin: 0; padding: 56px 60px 72px; overflow: hidden; background: var(--page); break-after: page; counter-increment: sheet; }
+.sheet:last-child { break-after: auto; }
+.sheet + .sheet { margin-top: 0; }
+.sheet:not(.cover)::after { position: absolute; right: 60px; bottom: 32px; color: var(--muted); font: 400 13px/20px var(--display); content: counter(sheet); }
+.sheet:not(.cover)::before { position: absolute; bottom: 32px; left: 60px; color: var(--muted); font: 400 13px/20px var(--display); content: "Extension Judge, guide d’utilisation"; }
+
+h1 { font-size: 40px; line-height: 44px; }
+.sheet > h2 { margin: 32px 0 12px; }
+h2 { font-size: 22px; line-height: 28px; }
+h3 { font-size: 14px; line-height: 20px; }
+b, strong { font-weight: 500; color: var(--text); }
+p, dd { text-wrap: pretty; }
+.lead { max-width: 62ch; margin: 12px 0 28px; color: var(--soft); font-size: 16px; line-height: 24px; }
+.after { margin-top: 16px; }
+#dossier .lead { max-width: none; margin-bottom: 24px; }
+.ice { color: var(--ice); }
+.amber { color: var(--amber); }
+.red { color: var(--red); }
+canvas, .picture { display: block; }
+code { color: var(--text); font-size: 12.5px; }
+.sheet a { text-decoration-color: var(--muted); text-underline-offset: 3px; }
+
+/* Cover */
+.cover { padding: 60px; }
+.scene { position: absolute; right: 0; bottom: 0; left: 0; width: 210mm; height: 800px; }
+.cover .brand { position: relative; font-size: 20px; }
+.cover .logo { width: 32px; height: 32px; }
+.cover-title { position: relative; margin-top: 72px; }
+.cover-title h1 { font-size: 72px; line-height: 76px; }
+.cover-title p { max-width: 30ch; margin-top: 20px; color: var(--soft); font-size: 20px; line-height: 28px; }
+.cover-foot { position: absolute; right: 60px; bottom: 40px; left: 60px; display: flex; justify-content: space-between; color: var(--soft); }
+
+/* Shared blocks */
+.columns { display: grid; grid-template-columns: minmax(0, 1fr) 260px; gap: 40px; align-items: center; }
+.columns.even { grid-template-columns: 1fr 1fr; align-items: start; margin-top: 28px; }
+.columns h2 { margin-bottom: 12px; }
+.tall { width: 300px; height: 380px; margin-left: -20px; }
+.note { margin-top: 28px; padding: 16px 20px; border-radius: 12px; background: linear-gradient(var(--raised), var(--panel)); box-shadow: inset 0 1px 0 var(--edge); }
+.note p { margin-top: 4px; color: var(--soft); }
+.panel { margin-top: 12px; }
+
+.points { display: grid; gap: 12px; }
+.points p { color: var(--soft); }
+.contents { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: repeat(5, auto); grid-auto-flow: column; gap: 0 40px; }
+.contents a { display: flex; justify-content: space-between; padding: 8px 0; border-top: 1px solid var(--line); border-radius: 0; color: var(--text); font-size: 14px; line-height: 20px; text-decoration: none; }
+.contents a span { color: var(--muted); }
+.contents a:nth-child(5n + 1) { border-top: 0; }
+
+.steps, .keys { counter-reset: step; }
+.steps { display: grid; gap: 12px; }
+.steps > li, .keys > li { position: relative; padding-left: 40px; counter-increment: step; }
+.steps > li::before, .keys > li::before, .mark { display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--button); color: var(--on-button); font: 400 14px/24px var(--display); }
+.steps > li::before, .keys > li::before { position: absolute; top: -2px; left: 0; content: counter(step); }
+.steps p, .keys p { color: var(--soft); }
+.keys { display: grid; gap: 16px; }
+.keys.two { grid-template-columns: 1fr 1fr; gap: 16px 32px; margin-top: 24px; }
+
+.shot { position: relative; }
+.shot img { display: block; width: 100%; border-radius: 12px; box-shadow: 0 0 0 1px var(--edge); }
+.mark { position: absolute; transform: translate(-50%, -50%); box-shadow: 0 0 0 3px var(--page); }
+.popup-page { grid-template-columns: 320px minmax(0, 1fr); }
+#examiner .shot { margin-bottom: 24px; height: 309px; overflow: hidden; border-radius: 12px; box-shadow: 0 0 0 1px var(--edge); }
+
+.facts > div { display: grid; grid-template-columns: 184px minmax(0, 1fr); gap: 16px; padding: 8px 0; border-top: 1px solid var(--line); }
+.facts > div:first-child { border-top: 0; padding-top: 0; }
+.facts dd { color: var(--soft); }
+.buttons > div { grid-template-columns: 128px minmax(0, 1fr); align-items: center; padding: 10px 0; }
+.buttons .button { min-height: 36px; }
+
+.dots { display: grid; gap: 6px; color: var(--soft); }
+.dots li { position: relative; padding-left: 18px; }
+.dots li::before { position: absolute; top: 7px; left: 0; width: 6px; height: 6px; border-radius: 50%; background: var(--muted); content: ""; }
+
+/* Reading a robot */
+.faces > li { display: grid; grid-template-columns: 172px minmax(0, 1fr); gap: 20px; align-items: center; padding: 5px 0; }
+.faces h2 { font-size: 20px; line-height: 24px; }
+.faces > li > div p { margin-top: 4px; color: var(--soft); font-size: 13px; line-height: 18px; }
+.faces ul { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.faces ul li { overflow: hidden; border-radius: 10px; background: var(--panel); }
+.faces .picture, .faces canvas { width: 148px; height: 86px; margin: 0 auto; }
+.faces ul p { position: relative; min-height: 40px; padding: 4px 8px 6px 22px; font-size: 12px; line-height: 15px; text-wrap: balance; }
+.faces ul p::before { position: absolute; top: 8px; left: 8px; width: 7px; height: 7px; border-radius: 50%; background: var(--ice); content: ""; }
+
+/* Score */
+.ladder { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.ladder li { padding: 0 12px 14px; border-radius: 12px; background: var(--panel); }
+.ladder .picture, .ladder canvas { width: 138px; height: 146px; }
+.ladder .figure { display: block; margin-top: 4px; color: var(--tone); font: 400 36px/40px var(--display); }
+.ladder p { color: var(--soft); font-size: 13px; line-height: 18px; }
+.evidence { gap: 0; margin-inline: 0; }
+.evidence > li { padding: 4px 0; border-radius: 0; }
+.evidence p { font-size: 13px; line-height: 18px; }
+.evidence code { display: none; }
+
+/* Decision */
+.questions { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.questions li { padding: 16px; border-radius: 12px; background: var(--panel); }
+.questions h3 { font: 400 18px/22px var(--display); }
+.questions p { margin-top: 8px; color: var(--soft); }
+.compare { width: 100%; border-collapse: collapse; }
+.compare th { padding: 0 16px 8px 0; font-weight: 500; text-align: left; }
+.compare td { width: 36%; padding: 8px 16px 8px 0; border-top: 1px solid var(--line); color: var(--soft); vertical-align: top; }
+.compare td:first-child { width: 28%; color: var(--text); }
+
+/* Reopened */
+.change { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.change figure { border-radius: 12px; background: var(--panel); padding: 0 16px 14px; text-align: center; }
+.change .picture, .change canvas { width: 300px; height: 268px; margin: 0 auto; }
+.change figcaption { color: var(--soft); }
+.change figcaption b { color: var(--tone); }
+
+/* Habits */
+.routine > div { display: grid; grid-template-columns: 144px minmax(0, 1fr); gap: 16px; padding: 10px 0; border-top: 1px solid var(--line); }
+.routine > div:first-child { border-top: 0; padding-top: 0; }
+.routine dt { font: 400 18px/22px var(--display); }
+.routine p { color: var(--soft); }
+
+.faq { margin-top: 24px; }
+.faq > div { padding: 11px 0; border-top: 1px solid var(--line); }
+.faq > div:first-child { border-top: 0; }
+.faq dt { font-weight: 500; }
+.faq dd { margin-top: 2px; color: var(--soft); }
+.memo { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 24px; align-items: center; margin-top: 16px; padding: 12px 24px 12px 12px; border-radius: 12px; background: var(--panel); }
+.memo .picture, .memo canvas { width: 200px; height: 220px; }
+.memo h2 { margin-bottom: 8px; }
+.memo .points { gap: 6px; }

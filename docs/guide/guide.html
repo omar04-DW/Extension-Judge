@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Extension Judge, guide d’utilisation</title>
+<link rel="stylesheet" href="../../src/ui/base.css">
+<link rel="stylesheet" href="../../src/court/court.css">
+<link rel="stylesheet" href="guide.css">
+<script type="module" src="guide.js"></script>
+</head>
+<body>
+
+<section class="sheet cover">
+  <canvas class="scene" data-scene="Coffre à Clés, Coupon Malin, Tunnel Fjord VPN"></canvas>
+  <p class="brand" data-logo>Extension Judge</p>
+  <div class="cover-title">
+    <h1>Guide d’utilisation</h1>
+    <p>Voir ce que tes extensions peuvent faire, puis décider lesquelles garder</p>
+  </div>
+  <p class="cover-foot"><span>Version 1.0.0</span><span>Chrome, Edge, Brave et Firefox</span></p>
+</section>
+
+<section class="sheet" id="objectif">
+  <h1>À quoi sert Extension Judge</h1>
+  <p class="lead">Une extension peut lire tes messages, voir ta banque ou copier tes connexions. On clique sur « Ajouter », puis on oublie. Extension Judge te montre ces pouvoirs et te laisse décider.</p>
+  <div class="columns">
+    <div>
+      <h2>Son objectif</h2>
+      <ol class="points">
+        <li><h3>Rendre visible</h3><p>Chaque extension devient un robot. Son visage montre ses vrais pouvoirs, sans mots techniques.</p></li>
+        <li><h3>Garder la mémoire</h3><p>Un casier note les mises à jour, les nouvelles permissions et tes décisions, avec la date.</p></li>
+        <li><h3>Te prévenir</h3><p>Une extension honnête peut changer. Si elle prend plus de pouvoir après ta décision, son affaire est rouverte.</p></li>
+        <li><h3>Contrôler avant d’installer</h3><p>Tu peux lui donner un fichier d’extension. Son code est lu, jamais exécuté.</p></li>
+      </ol>
+    </div>
+    <canvas class="tall" data-robot="Mode Nuit Partout"></canvas>
+  </div>
+  <div class="note">
+    <h3>Ce qu’elle ne fait pas</h3>
+    <p>Ce n’est pas un antivirus. Elle montre ce qu’une extension <strong>peut</strong> faire, pas ce qu’elle fait vraiment. Elle ne supprime rien toute seule : le juge, c’est toi.</p>
+  </div>
+  <h2>Dans ce guide</h2>
+  <nav class="contents" aria-label="Sommaire">
+    <a href="#installer">Installer l’extension</a>
+    <a href="#debut">Tes cinq premières minutes</a>
+    <a href="#visage">Lire un robot</a>
+    <a href="#score">Comprendre le score</a>
+    <a href="#dossier">Lire un dossier</a>
+    <a href="#decider">Prendre une bonne décision</a>
+    <a href="#rouverte">Quand une affaire est rouverte</a>
+    <a href="#examiner">Examiner un fichier avant de l’installer</a>
+    <a href="#maximum">En profiter au maximum</a>
+    <a href="#questions">Questions fréquentes</a>
+  </nav>
+</section>
+
+<section class="sheet" id="installer">
+  <h1>Installer l’extension</h1>
+  <p class="lead">Elle n’est pas encore dans les boutiques. L’installation se fait à la main et prend une minute.</p>
+  <h2>Chrome, Edge ou Brave</h2>
+  <ol class="steps">
+    <li><div><h3>Télécharger le projet</h3><p>Sur <a href="https://github.com/omar04-DW/Extension-Judge">github.com/omar04-DW/Extension-Judge</a>, clique sur <b>Code</b>, puis sur <b>Download ZIP</b>. Décompresse le fichier dans un dossier que tu vas garder.</p></div></li>
+    <li><div><h3>Ouvrir la page des extensions</h3><p>Tape <code>chrome://extensions</code> dans la barre d’adresse, ou <code>edge://extensions</code> sur Edge.</p></div></li>
+    <li><div><h3>Activer le mode développeur</h3><p>C’est un interrupteur de cette page. Sans lui, le bouton suivant n’apparaît pas.</p></div></li>
+    <li><div><h3>Charger l’extension</h3><p>Clique sur <b>Charger l’extension non empaquetée</b>, puis choisis le dossier <code>src</code> du projet.</p></div></li>
+    <li><div><h3>Épingler l’icône</h3><p>Clique sur l’icône en forme de puzzle, puis sur l’épingle à côté d’Extension Judge. Tu verras ainsi le chiffre des affaires en attente.</p></div></li>
+  </ol>
+  <div class="note">
+    <h3>Garde le dossier à la même place</h3>
+    <p>Le navigateur lit l’extension dans ce dossier. Si tu le déplaces ou si tu le supprimes, elle s’arrête. Pour la mettre à jour, remplace le contenu du même dossier, puis clique sur la flèche ronde de la page des extensions. Ton casier est conservé.</p>
+  </div>
+  <h2>Firefox, version 140 ou plus récente</h2>
+  <ol class="steps">
+    <li><div><h3>Préparer le paquet</h3><p>Dans le dossier du projet, lance <code>python tools/build.py</code>. Il faut Python 3.11 ou plus récent.</p></div></li>
+    <li><div><h3>Charger le module</h3><p>Ouvre <code>about:debugging#/runtime/this-firefox</code>, clique sur <b>Charger un module complémentaire temporaire</b>, puis choisis <code>dist/firefox/manifest.json</code>.</p></div></li>
+  </ol>
+  <p class="muted after">Firefox retire une extension temporaire quand tu le fermes. Pour un usage de tous les jours, préfère Chrome, Edge ou Brave.</p>
+</section>
+
+<section class="sheet" id="debut">
+  <h1>Tes cinq premières minutes</h1>
+  <p class="lead">Clique sur l’icône d’Extension Judge. Cette petite fenêtre s’ouvre, avec l’extension la plus puissante en premier.</p>
+  <div class="columns popup-page">
+    <figure class="shot"><img src="../images/popup.png" alt="La petite fenêtre : quatre extensions à juger">
+      <i class="mark" style="left:72%;top:12%">1</i><i class="mark" style="left:11%;top:45%">2</i><i class="mark" style="left:48%;top:53%">3</i><i class="mark" style="left:93%;top:71%">4</i><i class="mark" style="left:49%;top:93%">5</i>
+    </figure>
+    <ol class="keys">
+      <li><h3>Ce qui t’attend</h3><p>Le nombre d’extensions qui attendent ta décision. Le même chiffre est affiché sur l’icône.</p></li>
+      <li><h3>Le robot</h3><p>Son visage résume les pouvoirs de l’extension. Tu peux le tourner avec la souris.</p></li>
+      <li><h3>Le score</h3><p>De 0 à 100. Plus il est haut, plus l’extension peut faire de choses.</p></li>
+      <li><h3>Les suivantes</h3><p>Clique sur un nom pour ouvrir son dossier.</p></li>
+      <li><h3>Aller plus loin</h3><p>La galerie montre toutes tes extensions. L’autre bouton contrôle un fichier avant de l’installer.</p></li>
+    </ol>
+  </div>
+  <h2>Fais ton premier tri</h2>
+  <ol class="steps">
+    <li><div><h3>Ouvre la galerie</h3><p>Change de robot avec les flèches, ou en faisant glisser la scène.</p></div></li>
+    <li><div><h3>Ouvre le premier dossier</h3><p>Lis la phrase sous le nom, puis les preuves en rouge. Le plus important est là.</p></div></li>
+    <li><div><h3>Décide</h3><p>Garder, désactiver ou désinstaller. Écris une courte raison si tu veux t’en souvenir.</p></div></li>
+    <li><div><h3>Continue jusqu’à « Aucune affaire en attente »</h3><p>Ensuite, tu n’as plus rien à faire : Extension Judge surveille et te prévient.</p></div></li>
+  </ol>
+</section>
+
+<section class="sheet" id="visage">
+  <h1>Lire un robot</h1>
+  <p class="lead">Chaque partie montre un pouvoir. La lumière donne la force : <span class="ice">glace</span> pour calme, <span class="amber">ambre</span> pour moyen, <span class="red">rouge</span> pour puissant.</p>
+  <ul class="faces" data-faces></ul>
+  <p class="muted after">La forme de la tête et sa peinture servent seulement à reconnaître chaque extension. Elles n’indiquent aucun danger.</p>
+</section>
+
+<section class="sheet" id="score">
+  <h1>Comprendre le score</h1>
+  <p class="lead">Le score additionne les pouvoirs, sans jamais dépasser 100. L’anneau lumineux du socle se remplit avec lui.</p>
+  <ul class="ladder" data-ladder></ul>
+  <p class="after">À partir de <b>40</b>, une extension active attend ta décision. En dessous, elle est rangée dans « Sans histoire ».</p>
+  <h2>Les preuves expliquent le score</h2>
+  <p class="soft">Les petites barres donnent le poids de chaque preuve : trois rouges pour une preuve lourde, deux ambre pour une moyenne, une glace pour une légère. Voici les preuves de Coupon Malin, une extension inventée.</p>
+  <div class="panel" data-evidence="Coupon Malin"></div>
+  <div class="note">
+    <h3>Un score élevé n’est pas une accusation</h3>
+    <p>Un gestionnaire de mots de passe doit lire les pages pour remplir tes identifiants : son score est élevé, et c’est normal. À l’inverse, un score faible ne garantit rien. Le score te dit où regarder en premier.</p>
+  </div>
+</section>
+
+<section class="sheet" id="dossier">
+  <h1>Lire un dossier</h1>
+  <p class="lead">Tout ce qu’Extension Judge sait d’une extension. Ici, elle a changé après une mise à jour.</p>
+  <figure class="shot wide"><img src="../images/dossier.png" alt="Dossier de Mode Nuit Partout, avec son robot avant et après">
+    <i class="mark" style="left:8%;top:33%">1</i><i class="mark" style="left:46%;top:69%">2</i><i class="mark" style="left:88%;top:24%">3</i><i class="mark" style="left:66.5%;top:31%">4</i><i class="mark" style="left:75%;top:68.5%">5</i><i class="mark" style="left:58%;top:81%">6</i>
+  </figure>
+  <ol class="keys two">
+    <li><h3>Avant et maintenant</h3><p>Le petit robot est celui du jour de ta décision. Le grand est celui d’aujourd’hui.</p></li>
+    <li><h3>Les six parties</h3><p>Le même visage, en mots. Survole une ligne : la caméra s’approche de la partie.</p></li>
+    <li><h3>La phrase à retenir</h3><p>Le pouvoir le plus important. Si tu ne lis qu’une chose, lis celle-ci.</p></li>
+    <li><h3>Le score</h3><p>Il est rouge à partir de 70, ambre à partir de 40, glace en dessous.</p></li>
+    <li><h3>Ta décision</h3><p>Une note facultative et trois boutons. Tu peux changer d’avis quand tu veux.</p></li>
+    <li><h3>Les preuves</h3><p>Chaque pouvoir est expliqué en français, avec son nom technique en dessous.</p></li>
+  </ol>
+  <h2>Plus bas dans la page</h2>
+  <dl class="facts">
+    <div><dt>Casier</dt><dd>L’histoire de l’extension : installation, mises à jour, permissions gagnées ou perdues, décisions.</dd></div>
+    <div><dt>Identité</dt><dd>Son origine, son identifiant et les sites qu’elle déclare. Regarde l’origine si le robot porte un chapeau.</dd></div>
+    <div><dt>Accès caché</dt><dd>Chrome n’affiche pas toujours l’accès aux pages dans la liste des permissions. Si Extension Judge le retrouve, la preuve le dit.</dd></div>
+  </dl>
+</section>
+
+<section class="sheet" id="decider">
+  <h1>Prendre une bonne décision</h1>
+  <p class="lead">Pose-toi ces trois questions, dans cet ordre. La première suffit souvent.</p>
+  <ol class="questions">
+    <li><h3>Est-ce que je m’en sers encore ?</h3><p>Si la réponse est non, désinstalle. Une extension oubliée garde tous ses pouvoirs.</p></li>
+    <li><h3>Ce pouvoir est-il logique pour son travail ?</h3><p>Un VPN doit toucher à ta connexion. Une calculatrice n’a pas besoin de lire tes pages.</p></li>
+    <li><h3>Est-ce que je sais d’où elle vient ?</h3><p>Si le chapeau est baissé et que tu ne sais pas pourquoi, désactive-la le temps de chercher.</p></li>
+  </ol>
+  <h2>Logique ou étonnant ?</h2>
+  <table class="compare">
+    <thead><tr><th>Type d’extension</th><th class="ice">Plutôt logique</th><th class="red">À vérifier</th></tr></thead>
+    <tbody>
+      <tr><td>Gestionnaire de mots de passe</td><td>Lire toutes les pages, parler à un programme du PC</td><td>Lire l’historique, détourner la connexion</td></tr>
+      <tr><td>Bloqueur de publicité</td><td>Bloquer des requêtes, modifier les pages</td><td>Lire les cookies, parler à un programme du PC</td></tr>
+      <tr><td>VPN</td><td>Détourner la connexion, changer la confidentialité</td><td>Lire les cookies ou le presse-papiers</td></tr>
+      <tr><td>Mode sombre, traducteur</td><td>Lire et modifier les pages</td><td>Lire les cookies ou l’historique</td></tr>
+      <tr><td>Minuteur, calculatrice</td><td>Afficher des notifications</td><td>Tout accès à tes pages</td></tr>
+    </tbody>
+  </table>
+  <p class="muted after">Ce sont des repères, pas des règles. En cas de doute, cherche l’explication sur la page officielle de l’extension.</p>
+  <h2>Ce que fait chaque bouton</h2>
+  <dl class="facts buttons">
+    <div><dt><span class="button primary">Garder</span></dt><dd>L’extension continue de fonctionner. Extension Judge retient ses pouvoirs du jour et te prévient s’ils augmentent.</dd></div>
+    <div><dt><span class="button">Désactiver</span></dt><dd>Elle s’arrête tout de suite, mais reste installée. Le bouton <b>Réactiver</b> la remet en marche.</dd></div>
+    <div><dt><span class="button">Désinstaller</span></dt><dd>Elle est retirée du navigateur, après une confirmation. Son casier reste dans la galerie, dans « Parties ».</dd></div>
+  </dl>
+</section>
+
+<section class="sheet" id="rouverte">
+  <h1>Quand une affaire est rouverte</h1>
+  <p class="lead">C’est la fonction la plus utile. Une extension que tu connais peut être vendue, puis mise à jour avec plus de pouvoirs. Tu le vois tout de suite.</p>
+  <div class="change">
+    <figure><canvas data-robot="Mode Nuit Partout"></canvas><figcaption data-caption="Mode Nuit Partout">Avant la mise à jour</figcaption></figure>
+    <figure><canvas data-robot="Mode Nuit Partout 2"></canvas><figcaption data-caption="Mode Nuit Partout 2">Après la mise à jour</figcaption></figure>
+  </div>
+  <p class="after">De nouvelles oreilles et un nez : cette extension de mode sombre peut maintenant suivre ta navigation et lire tes cookies. Rien de cela n’aide à assombrir une page.</p>
+  <div class="columns even">
+    <div>
+      <h2>Ce qui rouvre une affaire</h2>
+      <ul class="dots">
+        <li>De nouvelles permissions sensibles</li>
+        <li>Un accès à plus de pages ou à d’autres sites</li>
+        <li>Un nouveau nom</li>
+        <li>Un nouveau serveur de mise à jour</li>
+        <li>Une réinstallation par un autre programme</li>
+        <li>Un retour après ta désinstallation</li>
+      </ul>
+    </div>
+    <div>
+      <h2>Comment tu le sais</h2>
+      <ul class="dots">
+        <li>Un chiffre rouge apparaît sur l’icône</li>
+        <li>Une notification s’affiche. Un clic ouvre le dossier</li>
+        <li>L’extension passe en première place dans la galerie</li>
+      </ul>
+    </div>
+  </div>
+  <h2>Que faire</h2>
+  <ol class="steps">
+    <li><div><h3>Désactive l’extension si tu as un doute</h3><p>Elle ne peut plus rien faire pendant que tu réfléchis.</p></div></li>
+    <li><div><h3>Compare les deux robots</h3><p>Une nouvelle partie allumée montre le pouvoir gagné. Le casier donne la date et le nom des permissions.</p></div></li>
+    <li><div><h3>Cherche la raison</h3><p>Une nouvelle fonction peut l’expliquer. Regarde les notes de version et les avis récents.</p></div></li>
+    <li><div><h3>Décide à nouveau</h3><p>Si tu gardes l’extension, ses nouveaux pouvoirs deviennent la référence.</p></div></li>
+  </ol>
+</section>
+
+<section class="sheet" id="examiner">
+  <h1>Examiner un fichier avant de l’installer</h1>
+  <p class="lead">Tu as reçu une extension par message, ou tu l’as téléchargée sur un site ? Interroge-la avant de la laisser entrer. Le fichier reste sur ton ordinateur.</p>
+  <figure class="shot wide"><img src="../images/examiner.png" alt="Résultat de l’examen d’un fichier inventé, Promo Éclair"></figure>
+  <ol class="steps">
+    <li><div><h3>Ouvre « Examiner un fichier »</h3><p>Le bouton est dans la petite fenêtre et dans le menu de la galerie.</p></div></li>
+    <li><div><h3>Dépose le fichier</h3><p>Formats acceptés : <code>.crx</code>, <code>.xpi</code> et <code>.zip</code>. Ne l’ouvre pas et ne l’installe pas avant.</p></div></li>
+    <li><div><h3>Lis les preuves et la partie « Fichier »</h3><p>Chaque indice trouvé dans le code donne le fichier et la ligne.</p></div></li>
+  </ol>
+  <h2>Les indices à prendre au sérieux</h2>
+  <dl class="facts">
+    <div><dt>Signature invalide</dt><dd>Le fichier a été modifié ou abîmé après sa signature. Ne l’installe pas.</dd></div>
+    <div><dt>Code brouillé volontairement</dt><dd>L’auteur empêche la lecture de son code. Une extension honnête a rarement une raison de le faire.</dd></div>
+    <div><dt>Code venu d’Internet</dt><dd>Il peut changer à tout moment, sans contrôle d’une boutique.</dd></div>
+    <div><dt>Écoute le clavier</dt><dd>Utile pour des raccourcis, mais cela permet aussi de lire ce que tu tapes.</dd></div>
+    <div><dt>Adresses citées</dt><dd>Les sites écrits dans le code. Cherche ceux que tu ne reconnais pas.</dd></div>
+  </dl>
+  <p class="muted after">Un examen sans indice ne prouve pas que le fichier est sûr. Un auteur malin peut cacher ses traces.</p>
+</section>
+
+<section class="sheet" id="maximum">
+  <h1>En profiter au maximum</h1>
+  <p class="lead">Extension Judge travaille seule la plupart du temps. Ces habitudes suffisent pour garder un navigateur propre.</p>
+  <dl class="routine">
+    <div><dt>Aujourd’hui</dt><dd><h3>Juge toutes les extensions en attente</h3><p>C’est le point de départ : sans décision de ta part, aucune affaire ne peut être rouverte. Pense aussi à garder celles de « Sans histoire » que tu utilises.</p></dd></div>
+    <div><dt>Avant d’installer</dt><dd><h3>Préfère l’extension qui demande le moins</h3><p>Pour le même service, choisis celle qui annonce le moins de permissions. Si tu as reçu un fichier, examine-le d’abord.</p></dd></div>
+    <div><dt>Juste après</dt><dd><h3>Ouvre son dossier et décide</h3><p>Une nouvelle venue puissante déclenche une notification. Note pourquoi tu l’as installée.</p></dd></div>
+    <div><dt>À chaque alerte</dt><dd><h3>Regarde ce qui a changé</h3><p>Compare les deux robots avant de cliquer sur Garder. Une alerte ignorée ne sert à rien.</p></dd></div>
+    <div><dt>Chaque mois</dt><dd><h3>Fais un tour dans la galerie</h3><p>Pour chaque robot rouge, demande-toi si tu t’en es servi. Désinstalle ceux qui ne servent plus.</p></dd></div>
+  </dl>
+  <h2>Des astuces utiles</h2>
+  <ul class="dots">
+    <li>Survole une preuve dans un dossier : le robot montre la partie concernée.</li>
+    <li>Au-delà de cinq extensions, un champ de recherche apparaît dans la galerie. Les accents ne comptent pas.</li>
+    <li>Tes notes reviennent dans le casier. « Pour le travail » aide beaucoup six mois plus tard.</li>
+    <li>Dans une entreprise ou une famille, exporte les casiers pour garder une trace de l’état d’un poste.</li>
+  </ul>
+  <h2>Les réglages</h2>
+  <dl class="facts">
+    <div><dt>Me prévenir</dt><dd>Laisse ce réglage activé, sauf si tu regardes souvent le chiffre sur l’icône.</dd></div>
+    <div><dt>Animer les robots</dt><dd>À couper sur un ordinateur lent, ou pour économiser la batterie.</dd></div>
+    <div><dt>Exporter les casiers</dt><dd>Enregistre un fichier JSON avec tes extensions, leurs changements et tes décisions.</dd></div>
+    <div><dt>Effacer les casiers</dt><dd>Supprime l’historique et tes décisions. Tes extensions ne sont pas touchées.</dd></div>
+  </dl>
+</section>
+
+<section class="sheet" id="questions">
+  <h1>Questions fréquentes</h1>
+  <dl class="faq">
+    <div><dt>Mes données partent-elles quelque part ?</dt><dd>Non. Il n’y a ni compte ni serveur, et l’extension s’interdit toute connexion. Le casier reste dans ton navigateur, sans chiffrement : une personne qui utilise ta session peut le lire.</dd></div>
+    <div><dt>Pourquoi un chapeau sur une extension que j’ai ajoutée moi-même ?</dt><dd>Elle a été chargée à la main, donc aucune boutique ne l’a contrôlée. C’est normal si c’est bien toi.</dd></div>
+    <div><dt>Extension Judge se juge-t-elle ?</dt><dd>Non, elle n’apparaît pas dans sa propre galerie. Elle a un pouvoir important, voir et désactiver tes extensions, mais aucun accès à tes pages. Son code est public.</dd></div>
+    <div><dt>Je ne vois pas les boutons Désactiver et Désinstaller</dt><dd>Firefox interdit à une extension d’en désactiver une autre : passe par son menu Extensions. Sur Chrome, l’extension est sans doute imposée par un administrateur.</dd></div>
+    <div><dt>Les robots ne bougent pas</dt><dd>Vérifie « Animer les robots » dans les réglages. Ils restent aussi immobiles si ton système demande moins d’animations, ou sans carte graphique. Tout le reste fonctionne.</dd></div>
+    <div><dt>Un thème n’apparaît pas dans la galerie</dt><dd>C’est voulu. Les thèmes et les applications web n’ont pas ces pouvoirs.</dd></div>
+    <div><dt>Quand la surveillance a-t-elle lieu ?</dt><dd>Quand une extension est installée, retirée, activée ou désactivée, et toutes les heures quand le navigateur est ouvert.</dd></div>
+  </dl>
+  <div class="memo">
+    <canvas data-robot="Bloqueur Tranquille"></canvas>
+    <div>
+      <h2>À retenir</h2>
+      <ol class="points">
+        <li><p>Le score dit ce qu’une extension <b>peut</b> faire, pas ce qu’elle fait.</p></li>
+        <li><p>Une extension inutile est toujours de trop.</p></li>
+        <li><p>Un pouvoir doit être logique pour le travail demandé.</p></li>
+        <li><p>Une affaire rouverte mérite toujours un regard.</p></li>
+      </ol>
+    </div>
+  </div>
+  <p class="muted after">Un problème ou une idée ? Écris-le sur <a href="https://github.com/omar04-DW/Extension-Judge/issues">la page du projet</a>. Les extensions montrées dans ce guide sont inventées.</p>
+</section>
+
+</body>
+</html>
