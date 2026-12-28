@@ -14,7 +14,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        suite: [unit, e2e, firefox]
+        suite: [unit, e2e, book, firefox]
     steps:
       - uses: actions/checkout@v7
         with:
