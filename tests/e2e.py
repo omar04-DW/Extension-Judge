@@ -16,7 +16,9 @@ from playwright.sync_api import expect, sync_playwright
 
 from support import CAST, copy_source, launch, reload, write_cast, write_extension
 
-expect.set_options(timeout=8_000)
+# Four browsers at once, drawing without a graphics card, can keep a click waiting.
+PATIENCE = 20_000
+expect.set_options(timeout=PATIENCE)
 
 
 class Session:
@@ -367,7 +369,7 @@ def run_group(group: str) -> int:
         folder = Path(name).resolve()
         cast = write_cast(folder)
         context, worker, origin = launch(playwright, folder / "profile", copy_source(folder / "judge"), cast.values(), **OPTIONS.get(group, {}))
-        context.set_default_timeout(8_000)
+        context.set_default_timeout(PATIENCE)
         session = Session(context, worker, origin, folder, cast)
         session.playwright = playwright
         for step in steps:
