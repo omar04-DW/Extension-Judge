@@ -63,8 +63,8 @@ function pedestal(sculpt) {
 }
 
 /** Nobody has arrived yet. */
-export function buildEmpty() {
-  const sculpt = new Sculpt();
+export function buildEmpty(fineness) {
+  const sculpt = new Sculpt(fineness);
   pedestal(sculpt);
   const still = new Float32Array(BONES * 16);
   for (let bone = 0; bone < BONES; bone++) still.set(identity(), bone * 16);
@@ -72,10 +72,10 @@ export function buildEmpty() {
 }
 
 /** @returns the mesh of one robot and the function that moves it */
-export function build(id, traits) {
+export function build(id, traits, fineness) {
   const look = lookOf(id);
   const { size, corners, shell } = look;
-  const sculpt = new Sculpt();
+  const sculpt = new Sculpt(fineness);
   const paint = { color: shell, metal: 0.05, rough: 0.32 };
   const dark = DARK;
   const steel = { color: [0.42, 0.44, 0.46], metal: 1, rough: 0.28 };

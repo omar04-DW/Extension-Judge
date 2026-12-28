@@ -6,7 +6,9 @@ import { apply, identity, normalize } from "./math.js";
 const power = (value, exponent) => Math.sign(value) * Math.abs(value) ** exponent;
 
 export class Sculpt {
-  constructor() {
+  /** @param fineness 1 for every facet, 0.5 for half as many in each direction */
+  constructor(fineness = 1) {
+    this.fineness = fineness;
     this.points = [];
     this.normals = [];
     this.paint = [];
@@ -40,6 +42,8 @@ export class Sculpt {
   }
 
   grid(columns, rows, build) {
+    columns = Math.max(8, Math.round(columns * this.fineness));
+    if (rows > 1) rows = Math.max(6, Math.round(rows * this.fineness));
     const first = this.points.length / 3;
     for (let row = 0; row <= rows; row++) for (let column = 0; column <= columns; column++) build(column / columns, row / rows);
     for (let row = 0; row < rows; row++) {

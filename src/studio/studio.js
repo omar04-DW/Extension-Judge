@@ -58,7 +58,9 @@ function modelOf(id, traits) {
   if (!model) {
     if (buildsLeft <= 0) return null;
     buildsLeft--;
-    model = id ? build(id, traits) : buildEmpty();
+    // Every facet costs time when the processor draws alone.
+    const fineness = renderer.software ? 0.5 : 1;
+    model = id ? build(id, traits, fineness) : buildEmpty(fineness);
     models.set(key, model);
   }
   if (!model.gpu || model.gpu.generation !== renderer.generation) model.gpu = renderer.upload(model.mesh);
@@ -170,7 +172,7 @@ class View {
   /** The size of the picture in real pixels, or null when there is nothing to draw. */
   fit() {
     if (this.width < 2 || this.height < 2) return null;
-    const ratio = Math.min(devicePixelRatio || 1, [2, 1.25, 1, 1][tier]);
+    const ratio = Math.min(devicePixelRatio || 1, [2, 1.25, 1, renderer.software ? 0.75 : 1][tier]);
     const [width, height] = [Math.round(this.width * ratio), Math.round(this.height * ratio)];
     if (this.canvas.width !== width || this.canvas.height !== height) Object.assign(this.canvas, { width, height });
     return [width, height];
