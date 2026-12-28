@@ -4,7 +4,7 @@
 
 Gratuite, sans compte, sans serveur. Rien ne sort de ton navigateur.
 
-*English summary: [below](#in-english).*
+**[Guide d'utilisation à feuilleter](https://omar04-dw.github.io/Extension-Judge/)** · *English summary: [below](#in-english)*
 
 <p align="center">
   <img src="docs/images/pouvoirs.webp" width="440" alt="Un robot calme gagne un pouvoir après l'autre : yeux, oreilles, nez, bouche, mains, chapeau">
@@ -58,6 +58,17 @@ La lumière a un sens : **glace** pour calme, **ambre** pour moyen, **rouge** po
 </details>
 
 Les extensions des captures sont inventées.
+
+## Guide d'utilisation
+
+Un livre de 12 pages, avec le même style que l'extension. Il explique son objectif, comment l'installer, comment lire un robot et comment prendre une bonne décision. Il donne aussi des habitudes simples pour en profiter au maximum.
+
+<p align="center">
+  <a href="https://omar04-dw.github.io/Extension-Judge/"><img src="docs/images/livre.webp" width="760" alt="Le guide s'ouvre comme un livre et ses pages se tournent"></a>
+</p>
+
+- **[Feuilleter le livre](https://omar04-dw.github.io/Extension-Judge/)** : tourne les pages avec la souris, le doigt ou les flèches du clavier.
+- **[Ouvrir le PDF](docs/guide-utilisation.pdf)** : pour le lire hors ligne ou l'imprimer.
 
 ## Installation
 
@@ -148,13 +159,16 @@ python tools/build.py             # paquets Chrome et Firefox dans dist/
 python tests/unit.py              # score, casier, archives, signature, robots
 python tests/e2e.py               # l'extension face à de vraies extensions dans Chromium
 python tests/firefox.py           # le paquet Firefox dans un vrai Firefox
+python tests/book.py              # le livre à feuilleter
+
+python tools/guide.py             # le PDF, le livre et son animation, à partir de docs/guide/
 ```
 
 ---
 
 ## In English
 
-Extension Judge audits the other extensions in your browser. Each one becomes an animated 3D robot whose parts encode its actual powers, with plain-language evidence and a "criminal record" that tracks every change. When an extension you already ruled on gains power, the case reopens with a before/after comparison. The UI is in French.
+Extension Judge audits the other extensions in your browser. Each one becomes an animated 3D robot whose parts encode its actual powers, with plain-language evidence and a "criminal record" that tracks every change. When an extension you already ruled on gains power, the case reopens with a before/after comparison. The UI is in French, and so is the illustrated user guide, as a [flip book](https://omar04-dw.github.io/Extension-Judge/) or a [PDF](docs/guide-utilisation.pdf).
 
 ### Technical highlights
 
@@ -169,6 +183,7 @@ Extension Judge audits the other extensions in your browser. Each one becomes an
 - **Deterministic robots.** Each part has its own seeded generator, so a new power never alters the rest of the face.
 - **Accessible.** Every robot has a text description, `prefers-reduced-motion` is honoured, and the pages are tested with 3D switched off.
 - **Concurrency-safe storage.** Every read-modify-write runs under a Web Lock shared by the popup, the page and the service worker.
+- **Flip book without a library.** The guide turns its pages in a few hundred lines of WebGL 2: a mesh bent around the spine in the vertex shader, dragged by mouse, touch or keyboard, with a plain page change when motion is reduced.
 - **Reproducible builds.** Same source and same Python version give the same zip, byte for byte.
 
 ### Threat model, in short
